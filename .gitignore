@@ -1,0 +1,40 @@
+# Only the website, Pages workflow and repository essentials are public.
+*
+!/.gitignore
+!/LICENSE
+!/.github/
+!/.github/workflows/
+!/.github/workflows/pages.yml
+!/site/
+!/site/index.html
+!/site/css/
+!/site/css/*.css
+!/site/css/*.svg
+!/site/js/
+!/site/js/*.js
+!/site/content/
+!/site/content/*.js
+!/site/content/math/
+!/site/content/rla/
+!/site/content/science/
+!/site/content/social/
+!/site/content/tests/
+!/site/content/*/*.js
+
+# Keep reference material and local documentation private everywhere.
+resources/
+source-books/
+*.pdf
+*.epub
+*.md
+.claude/
+.codex/
+.agents/
+__pycache__/
+*.log
+
+# Public project overview only. Keep the development README local.
+!/.github/README.md
+!/.github/screenshots/
+!/.github/screenshots/lesson.png
+!/.github/screenshots/tests.png
