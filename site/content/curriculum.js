@@ -6,7 +6,7 @@
 
   GED.subjects = [
     {
-      id: 'math', name: 'Mathematical Reasoning', short: 'Math', color: '#2563eb', icon: '∑',
+      id: 'math', name: 'Mathematical Reasoning', short: 'Math', color: '#2563eb', iconPath: 'M3 7h8M7 3v8M14 7h7M4 15l6 6M4 21l6-6M14 16h7M14 20h7',
       blurb: 'Number sense, percents, data, algebra, graphs and geometry.',
       format: {
         time: '115 minutes', questions: 'About 46 questions',
@@ -81,7 +81,7 @@
       ]
     },
     {
-      id: 'rla', name: 'Reasoning Through Language Arts', short: 'Language Arts', color: '#9333ea', icon: '✎',
+      id: 'rla', name: 'Reasoning Through Language Arts', short: 'Language Arts', color: '#9333ea', iconPath: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
       blurb: 'Reading comprehension, grammar and editing, and the essay.',
       format: {
         time: '150 minutes, including a 45-minute essay and a 10-minute break',
@@ -136,7 +136,7 @@
       ]
     },
     {
-      id: 'science', name: 'Science', short: 'Science', color: '#16a34a', icon: '⚗',
+      id: 'science', name: 'Science', short: 'Science', color: '#16a34a', iconPath: 'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10',
       blurb: 'Life science, physical science, earth and space, and science reasoning.',
       format: {
         time: '90 minutes', questions: 'About 34 to 40 questions',
@@ -185,7 +185,7 @@
       ]
     },
     {
-      id: 'social', name: 'Social Studies', short: 'Social Studies', color: '#c2410c', icon: '⚖',
+      id: 'social', name: 'Social Studies', short: 'Social Studies', color: '#c2410c', iconPath: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
       blurb: 'Civics and government, U.S. history, economics, and geography.',
       format: {
         time: '70 minutes', questions: 'About 35 to 40 questions',

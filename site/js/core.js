@@ -95,6 +95,14 @@
     return el;
   };
 
+  GED.lineIcon = function (path, className) {
+    return GED.h('span.' + className, { 'aria-hidden': 'true', html:
+      '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + GED.esc(path) + '"/></svg>' });
+  };
+  GED.subjectIcon = function (subject) {
+    return subject && GED.lineIcon(subject.iconPath, 'subject-icon');
+  };
+
   GED.esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];

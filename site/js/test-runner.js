@@ -141,7 +141,7 @@
     const counter = h('span.q-counter');
     const toolbar = h('div.test-tools');
     const header = h('div.test-header',
-      h('div.test-title', h('strong', test.title), h('span.mode-pill', { text: mode === 'timed' ? 'Timed' : mode === 'study' ? 'Study mode' : 'Untimed' })),
+      h('div.test-title', h('strong', GED.subjectIcon(GED.subject(test.subject)), test.title), h('span.mode-pill', { text: mode === 'timed' ? 'Timed' : mode === 'study' ? 'Study mode' : 'Untimed' })),
       toolbar,
       h('div.test-meta', counter,
         h('button.timer-btn', { type: 'button', title: 'Hide or show the timer', onclick: function () { hideTimer = !hideTimer; renderTimer(); } }, timerEl),
@@ -432,7 +432,7 @@
     container.innerHTML = '';
     container.appendChild(h('div.wrap.results',
       h('a.back', { href: '#/tests' }, '‹ Practice tests'),
-      h('h1', test.title + ': Results'),
+      h('h1', GED.subjectIcon(GED.subject(test.subject)), test.title + ': Results'),
       h('div.score-hero',
         h('div.score-info',
           h('h2', GED.attemptLabel(attempt)),

@@ -176,7 +176,7 @@
       const size = h('select.text-input', [5, 10, 15, 20].map(n => h('option', { value: n, selected: n === 10 }, n + ' questions')));
       const err = h('p.setup-error', { role: 'alert' });
       return intro(h('h2', 'Build your round'), h('p', 'Choose one or more subjects. Studied topics come first, with new topics to fill the set.'),
-        h('fieldset.plan-options.plan-subject', h('legend', 'Subjects'), choices.map(c => h('label', { subjectTheme: c.s }, c.input, c.s.short))),
+        h('fieldset.plan-options.plan-subject', h('legend', 'Subjects'), choices.map(c => h('label', { subjectTheme: c.s }, c.input, G.subjectIcon(c.s), c.s.short))),
         h('label', 'Round length', size), err, start('Start mixed round', () => {
           const groups = choices.filter(c => c.input.checked).map(c =>
             preferred(c.known).concat(preferred(c.pool.filter(q => !c.known.includes(q)))));

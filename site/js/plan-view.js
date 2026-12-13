@@ -51,7 +51,7 @@
     for (const m of model.models) {
       const s = GED.subject(m.subject);
       box.append(h('div.plan-forecast', { subjectTheme: s },
-        h('strong', s.short),
+        h('strong', GED.subjectIcon(s), s.short),
         m.target && h('span.small', ' · Target test date ' + dateLabel(m.target)),
         m.chosen.length > 0 && h('p.small', 'Your topics · ' + m.chosen.map(l =>
           (Store.lesson(l.id)?.done ? '✓ ' : '') + l.title).join(' · ')),
@@ -69,7 +69,8 @@
       const input = h('input', { type: multiple ? 'checkbox' : 'radio', name, value: String(value),
         checked: multiple ? selected.includes(value) : value === selected,
         onchange: () => change(value, input.checked) });
-      group.append(h('label', { subjectTheme: name === 'subject' && GED.subject(value) }, input, h('span', h('strong', text), detail && h('span.small', detail))));
+      const subject = name === 'subject' && GED.subject(value);
+      group.append(h('label', { subjectTheme: subject }, input, GED.subjectIcon(subject), h('span', h('strong', text), detail && h('span.small', detail))));
     }
     return group;
   }
@@ -197,7 +198,7 @@
             } });
             const dateField = h('label.plan-field', { hidden: !t.target }, 'Target test date (optional)', date);
             const group = h('fieldset.plan-track', { subjectTheme: s },
-              h('legend' + (multiple ? '' : '.sr-journey'), s.short),
+              h('legend' + (multiple ? '' : '.sr-journey'), GED.subjectIcon(s), s.short),
               suggested ? (focusTopics ? topicPicker(s, t, error) : h('label.plan-field', 'Starting lesson', select)) :
                 h('p.plan-good', 'No lessons left in this subject. You can keep practicing.'),
               h('label.plan-date', useDate, 'I have a target test date'), dateField);
@@ -342,7 +343,7 @@
             task.split && h('div.small', 'Stop at a section break. You can pick up there next time.')),
           h('span.small', task.minutes + ' min')));
       }
-      daily.append(h('p.plan-kicker', s.short + ' · ' + plan.minutes + ' minutes'),
+      daily.append(h('p.plan-kicker', GED.subjectIcon(s), s.short + ' · ' + plan.minutes + ' minutes'),
         h('h2', model.first ? 'Today’s study session' : 'You finished today’s activities!'), list,
         h('div.btn-row', model.first && h('a.btn.btn-primary', { href: model.first.href, onclick: start }, 'Continue studying →'),
           button('I’m done for today', () => {
@@ -355,7 +356,7 @@
       week.append(h('div.plan-upcoming', h('strong', 'Upcoming sessions'),
         model.upcomingSessions.map(slot => {
           const subject = GED.subject(slot.subject);
-          return h('div.small', { subjectTheme: subject }, nextDate(slot.date), h('strong', subject.short));
+          return h('div.small', { subjectTheme: subject }, nextDate(slot.date), h('strong', GED.subjectIcon(subject), subject.short));
         })));
     }
     const goal = h('section.card.plan-goal', h('h2', 'Your goal'),
@@ -365,7 +366,7 @@
         const subject = GED.subject(m.subject);
         const pr = V.helpers.subjectProgress(subject);
         return h('div.plan-subprogress', { subjectTheme: subject },
-          h('a', { href: '#/subject/' + subject.id }, h('strong', subject.short + ' learning path →')),
+          h('a', { href: '#/subject/' + subject.id }, h('strong', GED.subjectIcon(subject), subject.short + ' learning path →')),
           h('p', pr.skips ? pr.label : pr.done + ' of ' + pr.total + ' lessons complete'),
           h('progress', { value: pr.covered, max: pr.total || 1, 'aria-label': subject.short + ' learning path progress' }),
           h('p.small', m.due.length + ' due · ' + m.upcoming + ' upcoming'));

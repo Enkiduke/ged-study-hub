@@ -192,6 +192,10 @@ h3 { font-size: 1.12rem; margin: .2em 0 .3em; }
 .sc-top > div:nth-child(2) { flex: 1; }
 .sc-top h3 a { color: var(--ink); text-decoration: none; }
 .sc-top p { margin: 2px 0 0; }
+.subject-icon { display: inline-flex; flex: none; vertical-align: -.2em; margin-right: .4em; color: var(--brand); }
+.subject-icon svg { width: 1.2em; height: 1.2em; }
+:is(.sc-icon, .practice-subjects button, .plan-subject label) > .subject-icon { margin: 0; }
+.practice-subjects .subject-icon svg, .plan-subject .subject-icon svg { width: 23px; height: 23px; }
 .sc-icon { width: 44px; height: 44px; flex: none; border-radius: 10px; background: color-mix(in srgb, var(--sc) 14%, var(--card)); color: var(--brand); display: grid; place-items: center; font-size: 1.4rem; font-weight: 700; }
 .sc-icon.big { width: 64px; height: 64px; font-size: 2rem; border-radius: 14px; }
 .sc-meta { display: flex; gap: 16px; font-size: .88rem; color: var(--ink-2); flex-wrap: wrap; }
@@ -800,7 +804,7 @@ body:has(main.test-mode) .mainnav { opacity: .5; }
   .practice-layout { display: flex; flex-direction: column; align-items: stretch; }
   .practice-subjects { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
   .practice-subjects button { padding: 12px 4px; line-height: 1.2; }
-  .practice-subjects svg { width: 20px; }
+  .practice-subjects .subject-icon svg, .plan-subject .subject-icon svg { width: 20px; height: 20px; }
   .practice-deck { order: -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; }
   .practice-deck h2 { font-size: 1.08rem; }
   .practice-deck p, .deck-counts { margin: 4px 0 0; font-size: .9rem; }

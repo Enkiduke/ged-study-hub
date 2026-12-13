@@ -115,7 +115,7 @@
       const pr = subjectProgress(s);
       const nx = nextLesson(s.id);
       return h('div.subject-card', { subjectTheme: s },
-        h('div.sc-top', h('span.sc-icon', s.icon), h('div', h('h3', h('a', { href: '#/subject/' + s.id }, s.name)), h('p.muted.small', s.blurb)), progressRing(pr, s)),
+        h('div.sc-top', h('span.sc-icon', GED.subjectIcon(s)), h('div', h('h3', h('a', { href: '#/subject/' + s.id }, s.name)), h('p.muted.small', s.blurb)), progressRing(pr, s)),
         h('div.sc-meta',
           h('span', pr.label)),
         h('div.sc-actions', subjectAction(s, pr, nx),
@@ -185,7 +185,7 @@
       h('div.subject-list', GED.subjects.map(function (s) {
         const pr = subjectProgress(s);
         return h('a.subject-row', { href: '#/subject/' + s.id, subjectTheme: s },
-          h('span.sc-icon', s.icon),
+          h('span.sc-icon', GED.subjectIcon(s)),
           h('div.sr-text', h('h3', s.name), h('p.muted', s.blurb), h('div.bar', h('div.bar-fill', { style: { width: (pr.pct * 100) + '%' } }))),
           h('div.sr-meta', h('span.small', pr.label)));
       }))));
@@ -230,7 +230,7 @@
     main.appendChild(h('div.wrap',
       crumbs([{ label: 'Lessons', href: '#/subjects' }, { label: s.name }]),
       h('div.subject-head',
-        h('span.sc-icon.big', s.icon),
+        h('span.sc-icon.big', GED.subjectIcon(s)),
         h('div', h('h1', s.name), h('p.lead', s.blurb), h('strong', pr.label),
           h('div.small', skills.filter(r => r.level === 4).length + ' of ' + skills.length + ' skills mastered')),
         progressRing(pr, s)),
@@ -339,7 +339,7 @@
         lessonStatus(id) === 'done' ? h('span.meta-chip.badge-done', '✓ Completed') :
           skipped(id) ? h('span.meta-chip', 'Unit skipped') : null);
       article.appendChild(h('header.lesson-head',
-        crumbs([{ label: s.name, href: '#/subject/' + s.id }, { label: u.title }]),
+        crumbs([{ label: [GED.subjectIcon(s), s.name], href: '#/subject/' + s.id }, { label: u.title }]),
         h('div.lesson-kicker', 'Unit ' + (s.units.indexOf(u) + 1) + ' · Lesson ' + lessonNum),
         h('h1', l.title),
         metaRow));
@@ -731,16 +731,11 @@
   // ---------- PRACTICE HUB ----------
   function practiceIcon(name) {
     const paths = {
-      math: 'M3 7h8M7 3v8M14 7h7M4 15l6 6M4 21l6-6M14 16h7M14 20h7',
-      rla: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
-      science: 'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10',
-      social: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
       mix: 'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
       deck: 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
       essay: 'M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15zM13 21h8'
     };
-    return h('span.practice-icon', { 'aria-hidden': 'true', html:
-      '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[name] + '"/></svg>' });
+    return GED.lineIcon(paths[name], 'practice-icon');
   }
 
   function practiceHome(s) { return '#/practice?subject=' + s.id; }
@@ -753,7 +748,7 @@
         const button = h('button', { type: 'button', onclick: function () {
           history.replaceState(null, '', practiceHome(s));
           select(s);
-        } }, practiceIcon(s.id), s.short);
+        } }, GED.subjectIcon(s), s.short);
         GED.setSubject(button, s);
         return button;
       }));
@@ -822,7 +817,7 @@
     document.title = title + ' · GED Study Hub';
     const context = s.short + (unitId ? ' · Unit ' + (s.units.indexOf(units[0]) + 1) : ' · Mixed practice');
     const box = h('div.wrap.narrow.practice-set', { subjectTheme: s },
-      crumbs([{ label: 'Practice', href: practiceHome(s) }, { label: context }]),
+      crumbs([{ label: 'Practice', href: practiceHome(s) }, { label: [GED.subjectIcon(s), context] }]),
       h('h1', title));
     main.appendChild(box);
     const stage = h('div');
@@ -944,7 +939,7 @@
           const subject = questionSubject(q);
           const prompt = GED.md((q.stem || '').replace(/\[\[\d+\]\]/g, '___'));
           section.append(h('div.deck-row', { subjectTheme: subject },
-            h('div', h('div.small.deck-meta', [subject?.short, reason, r.reason !== 'skipped' && 'Due ' + date].filter(Boolean).join(' · ')),
+            h('div', h('div.small.deck-meta', GED.subjectIcon(subject), [subject?.short, reason, r.reason !== 'skipped' && 'Due ' + date].filter(Boolean).join(' · ')),
               h('strong', skillName(q)), h('div.small.deck-preview', { html: prompt })),
             h('button.btn.btn-sm', { type: 'button', onclick: () => start([r], title, delayed) }, action)));
         });
@@ -973,7 +968,7 @@
         const latest = atts[atts.length - 1];
         const inprog = Store.getInProgress(t.id);
         const card = h('div.test-card', { subjectTheme: s },
-          h('div.tc-subject', s.icon + ' ' + s.short),
+          h('div.tc-subject', GED.subjectIcon(s), s.short),
           h('h3', t.title),
           h('p.muted.small', t.minutes + ' minutes · ' + t.count + ' questions' + (t.id==='rla'?' + essay':'')),
           h('div.tc-status', latest ? h('span.small', GED.attemptLabel(latest)) : h('span.muted.small', 'Not taken yet'), inprog ? h('span.pill-warn', 'In progress') : null),
@@ -988,7 +983,7 @@
       box.appendChild(h('div.table-wrap', h('table.history',
         h('thead', h('tr', h('th', 'Test'), h('th', 'Date'), h('th', 'Mode'), h('th', 'Points'), h('th', ''))),
         h('tbody', hist.map(function (a) {
-          return h('tr', { subjectTheme: GED.subject(a.subject) }, h('td', a.title), h('td', GED.fmtDate(a.finishedAt)), h('td', a.mode), h('td', a.score + ' / ' + a.max), h('td', h('a', { href: '#/results/' + a.id }, 'Details')));
+          return h('tr', { subjectTheme: GED.subject(a.subject) }, h('td', GED.subjectIcon(GED.subject(a.subject)), a.title), h('td', GED.fmtDate(a.finishedAt)), h('td', a.mode), h('td', a.score + ' / ' + a.max), h('td', h('a', { href: '#/results/' + a.id }, 'Details')));
         })))));
     }
   };
@@ -1035,7 +1030,7 @@
         } }, h('strong', title), h('span', desc));
       };
       box.appendChild(crumbs([{ label: 'Practice Tests', href: '#/tests' }, { label: test.title }]));
-      box.appendChild(h('h1', test.title));
+      box.appendChild(h('h1', GED.subjectIcon(s), test.title));
       box.appendChild(h('div.prose', { html: GED.md(test.intro || '') }));
       box.appendChild(h('div.card', h('dl.facts',
         h('dt', 'Time'), h('dd', test.minutes + ' minutes (timed mode)'),
@@ -1167,7 +1162,7 @@
       const target = Store.reviewQueue().map(r => d.items[r.id]).find(item => item && !skipped(item.lesson) && GED.findLessonMeta(item.lesson)?.subject.id === s.id);
       const title = target && GED.findLessonMeta(target.lesson).lesson.title;
       return h('div.subject-card', { subjectTheme: s },
-        h('div.sc-top', h('span.sc-icon', s.icon), h('div', h('h3', s.name), h('p.small', pr.label)), progressRing(pr, s)),
+        h('div.sc-top', h('span.sc-icon', GED.subjectIcon(s)), h('div', h('h3', s.name), h('p.small', pr.label)), progressRing(pr, s)),
         GED.journeyUI.skillSummary(snap.rows.filter(r => r.subject === s.id)),
         h('a.small', { href: '#/subject/' + s.id }, 'View learning path →'),
         last && h('a', { href: '#/results/' + last.id }, GED.attemptLabel(last)),
